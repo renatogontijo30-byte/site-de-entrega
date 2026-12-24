@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lightroom com IA para fotógrafos de casamento</title>
+<meta name="description" content="Treine a inteligência artificial com as suas edições no Lightroom Classic. Ela faz o primeiro ajuste e você revisa.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&family=Cormorant+Garamond:wght@500;600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* ===== CONFIG: troque só aqui ===== */
+const CONFIG = {
+  linkUpsell:  "",  // checkout da Cakto desta aula por R$ 47
+  precoUpsell: "R$ 47",
+  linkLightroom:  "",  // checkout da Cakto da aula do Lightroom, R$ 97
+  whatsapp:       "5537984183154",  // só números, com 55 e DDD
+  video:          "",  // link de incorporação da VSL (YouTube: https://www.youtube.com/embed/ID)
+  precoLightroom: "R$ 97"
+};
+// mesma página como upsell: abra com ?upsell=1 no final do endereço
+if (new URLSearchParams(location.search).get("upsell") === "1") { CONFIG.linkLightroom = CONFIG.linkUpsell; CONFIG.precoLightroom = CONFIG.precoUpsell; }
+</script>
+<style>
+:root{--mostarda:#e9a820;--azul:#17305a;--branco:#fff;--cal:#f3efe9;--tijolo:#b4381f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--branco);color:var(--azul);font:500 17px/1.6 Montserrat,Helvetica,Arial,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.w{max-width:1160px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(28px,3.8vw,44px)}h3{font-size:21px;letter-spacing:0}
+p{margin:14px 0 0;max-width:62ch}
+img{display:block;max-width:100%}
+a{color:inherit}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:6px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none;text-align:center}
+.bt:hover{background:#0f2244}.bt:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tijolo);outline-offset:3px}
+.topo{background:var(--mostarda);padding-top:28px;padding-bottom:0}
+.marca{font-weight:700;margin-bottom:clamp(28px,5vw,60px)}
+.duas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:end}
+.topo .txt{padding-bottom:clamp(36px,6vw,80px)}.topo .bt{margin-top:28px}.mini{font-size:14px}
+.cmp{position:relative;aspect-ratio:4/5;overflow:hidden;background:#222}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .cima{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp b{position:absolute;bottom:16px;padding:6px 12px;background:var(--azul);color:#fff;font-size:15px;pointer-events:none}
+.cmp b:first-of-type{left:16px}.cmp b:last-of-type{right:16px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}
+.cmp:focus-within{outline:3px solid var(--tijolo)}
+.azul{background:var(--azul);color:#fff}.cal{background:var(--cal)}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.num strong{display:block;font-size:clamp(34px,5vw,58px);font-weight:900;line-height:1;color:var(--mostarda)}
+.passos{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,72px)}
+.passos li{border-top:3px solid var(--azul);padding-top:16px}.passos p{margin-top:8px}
+/* bloco copiado igual da página publicada: github.io/site-de-entrega */
+.video{aspect-ratio:16/9;width:100%;border:0;margin-top:32px;background:#000}
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px;align-items:stretch}
+.plano{padding:clamp(24px,4vw,44px);background:#fff;display:flex;flex-direction:column}
+.plano.p{background:var(--mostarda)}.preco{white-space:nowrap;font-size:clamp(40px,4.4vw,56px);font-weight:900;line-height:1;margin:18px 0 0}
+.plano ul{padding-left:20px;margin:20px 0 28px}.plano li{margin:8px 0}.plano .bt{margin-top:auto}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);margin-top:28px}.sim ul{padding-left:20px}.sim li{margin:10px 0}
+details{border-top:2px solid var(--azul);padding:18px 0}details:last-of-type{border-bottom:2px solid var(--azul)}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+footer{background:var(--azul);color:#fff;font-size:14px;padding-block:36px}
+@media(max-width:900px){.duas,.planos,.sim,.passos{grid-template-columns:minmax(0,1fr)}.topo .txt{padding-bottom:0}.cmp{margin-inline:calc(max(5vw,18px)*-1)}}
+@media(max-width:520px){.num{grid-template-columns:1fr;gap:22px}.bt{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.orig p{max-width:none;color:inherit}.orig h1,.orig h2{font-weight:500}.orig h3{font-weight:700;letter-spacing:0}.orig .w{max-width:none}.orig .topo{background:none}
+.orig{--noite:#100d0a;--papel:#f3ece0;--tinta:#211a13;--ouro:#d4b483;--bronze:#7c5a27;--suave:#b9ab98}
+.orig *{box-sizing:border-box;margin:0}
+.orig{font:400 18px/1.6 Figtree,system-ui,sans-serif;background:var(--noite);color:#f6f0e7;-webkit-font-smoothing:antialiased}
+.orig img{display:block;width:100%;height:auto}
+.orig a{color:inherit}
+.orig h1,.orig h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.02;text-wrap:balance;letter-spacing:-.01em}
+.orig h1{font-size:clamp(44px,7vw,84px)}
+.orig h2{font-size:clamp(36px,5vw,60px);margin-bottom:22px}
+.orig h3{font-size:20px;line-height:1.3;margin-bottom:6px}
+.orig .w{width:min(1080px,100% - 40px);margin:auto}
+.orig section{padding:clamp(64px,9vw,112px) 0}
+.orig .papel{background:var(--papel);color:var(--tinta)}
+.orig .papel p{color:#55493c}
+.orig .topo{padding:48px 0 72px;text-align:center}
+.orig .topo p{max-width:36em;margin:22px auto 34px;color:#d9cdbd;font-size:clamp(18px,2vw,21px)}
+.orig .video{position:relative;aspect-ratio:16/9;max-width:900px;margin:0 auto 34px;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 30px 90px rgba(212,180,131,.16)}
+.orig .video.vertical{aspect-ratio:9/16;max-width:380px}
+.orig .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.orig .video img{width:100%;height:100%;object-fit:cover}
+.orig .video span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;padding:20px}
+.orig .btn{display:inline-block;background:var(--ouro);color:#1c140a;font-weight:700;font-size:19px;text-decoration:none;padding:18px 34px;border-radius:8px;transition:background .2s}
+.orig .btn:hover{background:#e8cb9d}
+.orig .btn:focus-visible,.orig a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.orig .nota{display:block;margin-top:14px;font-size:15px;color:var(--suave)}
+.orig .par{display:grid;grid-template-columns:5fr 7fr;gap:34px;align-items:center;margin-top:44px}
+.orig figure{margin:0}
+.orig figcaption{margin-top:12px;font-size:16px;color:#55493c}
+.orig figure img{border-radius:8px}
+.orig .pasta{background:#fff;border-radius:8px;padding:20px;font-size:15px;color:#444;box-shadow:0 2px 14px rgba(60,40,10,.1)}
+.orig .pasta b{display:block;margin-bottom:10px;font-weight:500}
+.orig .pasta div{padding:9px 0;border-top:1px solid #e8e8e8;display:flex;justify-content:space-between;color:#666}
+.orig .lead{font-size:clamp(19px,2.1vw,23px);max-width:36em}
+.orig .passos{list-style:none;padding:0;margin:38px 0 46px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:p}
+.orig .passos li{border-top:1px solid #57493a;padding-top:16px;color:var(--suave);counter-increment:p}
+.orig .passos b{display:block;color:#fff;font-size:20px;margin-bottom:4px}
+.orig .passos b::before{content:counter(p) ". ";color:var(--ouro)}
+.orig .estilos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0 28px}
+.orig .estilos img{border-radius:14px}
+.orig .estilos figcaption{color:var(--suave)}
+.orig .leva{display:grid;grid-template-columns:1fr 1fr;gap:34px 54px;margin-top:38px}
+.orig .leva div{border-top:1px solid #cbb998;padding-top:18px}
+.orig .quem{display:inline-flex;align-items:center;gap:12px;text-align:left;text-decoration:none;margin-bottom:26px;font-size:15px;line-height:1.35;color:var(--suave)}
+.orig .quem img{width:52px;height:52px;border-radius:50%}
+.orig .quem b{display:block;color:#fff;font-size:17px}
+.orig .prova-g{display:grid;grid-template-columns:360px 1fr;gap:clamp(34px,7vw,90px);align-items:center}
+.orig .prova p{color:#d9cdbd;max-width:32em}
+.orig .cel{display:block;border-radius:30px;overflow:hidden;background:#fff;color:#111;border:8px solid #2c241b;text-decoration:none;transition:transform .25s}
+.orig .cel:hover{transform:translateY(-5px)}
+.orig .cel b{display:block;padding:15px 18px 9px;font-size:18px}
+.orig .insta{display:inline-block;margin-top:24px;font-weight:700;color:var(--ouro);text-underline-offset:5px}
+.orig .extra{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 54px;margin-top:44px}.orig .extra>div{border-top:1px solid #cbb998;padding-top:18px}
+.orig .extra ul,.orig .extra ol{padding-left:20px;margin-top:8px;color:#55493c}.orig .extra li{margin:7px 0}.orig .extra li::marker{color:var(--bronze)}
+@media(max-width:760px){.orig .prova-g{grid-template-columns:1fr}
+.orig .cel{width:min(320px,100%);margin:auto}
+.orig .par,.orig .leva,.orig .passos{grid-template-columns:1fr}
+.orig .passos{gap:22px}
+.orig .estilos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-bottom:8px}
+.orig .estilos figure{flex:0 0 66%;scroll-snap-align:start}
+.orig .btn{display:block;padding:18px 16px}
+.orig .extra{grid-template-columns:1fr}}
+.orig .h1{font-size:clamp(44px,7vw,84px);margin:0}
+/* caminhos e fechamento das ofertas */
+.rota .w{max-width:none;display:grid;grid-template-columns:1fr 1fr}.rota a{padding:26px max(5vw,18px);text-decoration:none;background:#fff;color:var(--azul)}.rota a.e{background:#100d0a;color:#f6f0e7}
+.rota strong{display:block;font-size:clamp(18px,2vw,23px);font-weight:900;line-height:1.2}.rota .e strong{color:#d4b483}.rota span{display:block;margin-top:6px;font-size:15px}.rota a:hover strong{text-decoration:underline;text-underline-offset:4px}.rota a:focus-visible{outline:3px solid var(--tijolo);outline-offset:-5px}
+.fecha{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:44px;padding:26px;background:var(--mostarda);border-radius:6px}.fecha strong{font-size:21px;font-weight:900}.fecha p{margin-top:4px}
+.selo{font-style:normal;font-size:13px;font-weight:700;margin-bottom:12px}.fq{margin:36px 0 16px}.sim h3+ul+h3{margin-top:28px}
+.orig .fecho{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px;margin-top:48px;padding-top:32px;border-top:1px solid #cbb998}.orig .fecho>div{margin-right:auto}.orig .fecho b{display:block;font:600 64px/1 "Cormorant Garamond",serif;color:var(--bronze);font-variant-numeric:lining-nums}.orig .fecho span{font-size:15px;color:#55493c}.orig .medo{margin-top:40px;padding:22px 24px;background:#e9dec9;border-radius:8px;color:var(--tinta)}.orig .ver{font-weight:700;color:var(--bronze);text-underline-offset:5px}
+@media(max-width:520px){.rota .w{grid-template-columns:1fr}.rota a{padding-block:20px}.orig .fecho>*{width:100%;text-align:center}}
+/* acabamento */
+.plano{padding:clamp(24px,2.6vw,34px)}.plano .bt{padding-inline:12px;width:100%}
+.sim.tresc{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.orig .prova{padding-bottom:clamp(20px,3vw,36px)}
+.fq+div details:last-of-type{border-bottom:2px solid var(--azul)}
+@media(max-width:900px){.sim.tresc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.orig section{padding-block:52px}.orig .leva,.orig .extra{gap:20px;margin-top:26px}.orig .leva>div,.orig .extra>div{padding-top:14px}.orig .extra li{margin:4px 0}.orig .fecho{margin-top:32px;padding-top:26px}}
+.planos.dois{grid-template-columns:repeat(2,minmax(0,1fr))}.ok{margin:0;max-width:none;padding:14px max(5vw,18px);background:var(--azul);color:#fff;text-align:center}[hidden]{display:none!important}
+@media(max-width:900px){.planos.dois{grid-template-columns:minmax(0,1fr)}}
+.um{max-width:620px;margin-top:36px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w">
+  <div class="marca">Renato Gontijo</div>
+  <div class="duas">
+    <div class="txt">
+      <h1>Ensine a IA a editar do seu jeito</h1>
+      <p>Para fotógrafos de casamento que usam o Lightroom Classic. A IA aprende com as suas próprias edições, faz o primeiro ajuste e você revisa.</p>
+      <a class="bt" data-l="linkLightroom" href="#">Quero a aula do Lightroom</a>
+      <p class="mini"><b data-c="precoLightroom"></b>, pagamento único. Garantia de 7 dias.</p>
+      <p class="mini">Arraste a foto: de um lado a edição da IA, do outro a minha.</p>
+    </div>
+    <div class="cmp">
+      <img src="img/HRQA4029-eu.jpg" alt="Noiva de vestido e véu, editada pelo fotógrafo">
+      <img class="cima" src="img/HRQA4029-ia.jpg" alt="A mesma foto, editada pela IA treinada">
+      <b>IA</b><b>Eu</b>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparar a edição da IA com a do fotógrafo">
+    </div>
+  </div>
+</div></header>
+
+<section id="vsl" hidden><div class="w"><h2>Veja como funciona</h2><iframe class="video" title="Vídeo da aula" allowfullscreen></iframe></div></section>
+
+<section class="azul"><div class="w">
+  <h2>O teste que fiz com as minhas fotos</h2>
+  <p>Pedi para a IA redefinir cópias de 20 fotos de um making of e ajustar tudo de novo, só exposição e temperatura. Depois comparei com a minha edição.</p>
+  <div class="num">
+    <div><strong>20 de 20</strong>com a exposição a até 0,15 da minha</div>
+    <div><strong>19 de 20</strong>com a temperatura a até 3 pontos da minha</div>
+    <div><strong>6 de 20</strong>com os dois valores idênticos aos meus</div>
+  </div>
+  <p class="mini">A IA já tinha estudado as minhas edições desse casamento. Num casamento novo o acerto tende a ser menor, e por isso a revisão do fotógrafo faz parte do método.</p>
+</div></section>
+
+<section><div class="w duas" style="align-items:center">
+  <div><h2>Você continua decidindo. A IA repete.</h2>
+  <p>Você ajusta a primeira foto de cada cena. A IA leva esse ajuste para o resto da cena, dentro do Lightroom, e te mostra onde ficou em dúvida.</p>
+  <p>Ela mexe só em exposição e temperatura. O seu preset, a sua cor e o seu estilo continuam seus.</p></div>
+  <img class="tela" src="img/lightroom.jpg" alt="Tela do Lightroom Classic com as fotos ajustadas pela IA">
+</div></section>
+
+<section class="cal" id="aula"><div class="w">
+  <h2>O que você aprende na aula</h2>
+  <ol class="passos">
+    <li><h3>1. Instalar com segurança</h3><p>Conectar a IA ao Lightroom Classic e aprender a fazer a cópia de segurança do catálogo antes de tudo.</p></li>
+    <li><h3>2. Ensinar o seu estilo</h3><p>A IA lê casamentos que você já editou e anota como você decide exposição e temperatura em cada luz.</p></li>
+    <li><h3>3. Testar sem risco</h3><p>Ajustar cópias, comparar com a sua edição e corrigir até ficar com a sua cara.</p></li>
+    <li><h3>4. Usar num casamento seu</h3><p>Separar as cenas, ajustar as fotos-guia, passar para o resto e revisar antes de entregar.</p></li>
+  </ol>
+</div></section>
+
+<section id="planos" class="azul"><div class="w">
+  <h2>O que você recebe</h2>
+  <div class="um"><div class="plano p" style="color:var(--azul)"><h3>Aula do Lightroom com IA</h3><div class="preco" data-c="precoLightroom"></div>
+      <p>Pagamento único, para fazer no seu tempo.</p>
+      <ul><li>Aula gravada, passo a passo</li><li>Guia de instalação</li><li>Pedidos prontos para copiar e colar</li><li>Ficha do seu estilo, para a IA seguir</li><li>Checklist do casamento</li></ul>
+      <a class="bt" data-l="linkLightroom" href="#">Quero a aula do Lightroom</a></div></div>
+  <p class="mini">A assinatura de IA é paga à parte, por você. Garantia de 7 dias: se não for para você, devolvo o valor.</p>
+</div></section>
+
+<section><div class="w"><h2>Antes de comprar, confira</h2>
+  <div class="sim"><div><h3>É para você se</h3><ul><li>Fotografa casamentos e edita no Lightroom Classic</li><li>Já tem um preset e casamentos editados por você</li><li>Quer revisar em vez de ajustar foto por foto</li></ul></div>
+  <div><h3>Você precisa de</h3><ul><li>Computador com Lightroom Classic (não funciona só no celular)</li><li>Uma assinatura paga de IA, contratada à parte</li><li>Pelo menos um casamento já editado, para a IA aprender</li></ul></div></div>
+</div></section>
+
+<section class="cal"><div class="w"><h2>Perguntas frequentes</h2><div style="margin-top:32px">
+  <details><summary>Serve para quem edita no Lightroom do celular ou no Premiere?</summary><p>Não. A aula é só para o Lightroom Classic, no computador.</p></details>
+  <details><summary>A IA vai estragar o meu catálogo?</summary><p>O método começa sempre com uma cópia de segurança, e o treino é feito em cópias das fotos. Os arquivos originais não são alterados.</p></details>
+  <details><summary>Ela entrega o casamento pronto?</summary><p>Não. Ela faz o primeiro ajuste de exposição e temperatura. Escolher, revisar e finalizar continua com você.</p></details>
+  <details><summary>Quanto tempo vou economizar?</summary><p>Depende do seu volume e do seu jeito de editar. Meça o tempo antes e depois, no seu próprio casamento.</p></details>
+  <details><summary>Preciso entender de programação?</summary><p>Não. Você conversa com a IA em português, e a aula mostra a instalação passo a passo.</p></details>
+</div></div></section>
+
+<footer><div class="w">Renato Gontijo · Fotografia e filme de casamento <span id="zap"></span></div></footer>
+
+<script>{
+const seguro = u => /^https:\/\//.test(u) ? u : "";
+document.querySelectorAll("[data-c]").forEach(e => e.textContent = CONFIG[e.dataset.c]);
+const zap = /^\d{12,13}$/.test(CONFIG.whatsapp) ? "https://wa.me/" + CONFIG.whatsapp : "";
+const espera = { linkLightroom: "aula do Lightroom com IA" };
+document.querySelectorAll("[data-l]").forEach(a => {
+  const nome = a.dataset.l, u = seguro(CONFIG[nome]);
+  if (u) { // leva os dados do anúncio (utm) para o pagamento
+    const l = new URL(u); new URLSearchParams(location.search).forEach((v, q) => { if (/^(utm_|fbclid|src|sck)/.test(q)) l.searchParams.set(q, v); });
+    a.href = l.href;
+  } else if (zap && espera[nome]) { a.href = zap + "?text=" + encodeURIComponent("Olá, Renato! Quero ser avisado quando abrir a " + espera[nome] + "."); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quero ser avisado"; }
+  else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Inscrições em breve"; }
+});
+if (zap) { const a = document.createElement("a"); a.href = zap; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Tirar uma dúvida no WhatsApp"; document.getElementById("zap").append("· ", a); }
+if (seguro(CONFIG.video)) { const s = document.getElementById("vsl"); s.hidden = false; s.querySelector("iframe").src = CONFIG.video; }
+document.querySelectorAll(".cmp input").forEach(i => i.addEventListener("input", () => i.parentNode.style.setProperty("--x", i.value + "%")));
+}</script>
+</body></html>
