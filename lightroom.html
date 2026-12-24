@@ -149,6 +149,7 @@ footer{background:var(--azul);color:#fff;font-size:14px;padding-block:36px}
 <body>
 <header class="topo"><div class="w">
   <div class="marca">Renato Gontijo</div>
+  <video controls playsinline preload="metadata" poster="videos/vsl-lightroom-16x9-capa.jpg" src="videos/vsl-lightroom-16x9.mp4" style="display:block;width:100%;max-width:900px;aspect-ratio:16/9;margin:0 auto 34px;background:#000;border-radius:10px"></video>
   <div class="duas">
     <div class="txt">
       <h1>Ensine a IA a editar do seu jeito</h1>
@@ -167,7 +168,6 @@ footer{background:var(--azul);color:#fff;font-size:14px;padding-block:36px}
 </div></header>
 
 
-<section id="vsl"><div class="w"><video class="video" controls playsinline preload="metadata" style="aspect-ratio:9/16;max-width:380px;margin:0 auto;display:block" src="videos/venda-lightroom-com-IA-9x16.mp4"></video></div></section>
 <section class="azul"><div class="w">
   <h2>O teste que fiz com as minhas fotos</h2>
   <p>Pedi para a IA redefinir cópias de 20 fotos de um making of e ajustar tudo de novo, só exposição e temperatura. Depois comparei com a minha edição.</p>
@@ -235,7 +235,7 @@ document.querySelectorAll("[data-l]").forEach(a => {
   else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Inscrições em breve"; }
 });
 if (zap) { const a = document.createElement("a"); a.href = zap; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Tirar uma dúvida no WhatsApp"; document.getElementById("zap").append("· ", a); }
-if (seguro(CONFIG.video)) { const s = document.getElementById("vsl"); s.hidden = false; s.querySelector("iframe").src = CONFIG.video; }
+if (seguro(CONFIG.video) && document.getElementById("vsl")) { const s = document.getElementById("vsl"); s.hidden = false; s.querySelector("iframe").src = CONFIG.video; }
 document.querySelectorAll(".cmp input").forEach(i => i.addEventListener("input", () => i.parentNode.style.setProperty("--x", i.value + "%")));
 }</script>
 </body></html>
