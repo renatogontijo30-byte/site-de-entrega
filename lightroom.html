@@ -21,6 +21,14 @@ const CONFIG = {
 // mesma página como upsell: abra com ?upsell=1 no final do endereço
 if (new URLSearchParams(location.search).get("upsell") === "1") { CONFIG.linkLightroom = CONFIG.linkUpsell; CONFIG.precoLightroom = CONFIG.precoUpsell; }
 </script>
+<script>
+/* Pixel da Meta: visita, ver oferta e clique em comprar. O InitiateCheckout sai do checkout da Cakto: não repetir aqui */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4655207581422713');fbq('track','PageView');
+{ const oferta = { content_name: 'Lightroom com IA', value: Number(CONFIG.precoLightroom.replace(/\D/g, '')), currency: 'BRL' };
+  fbq('track', 'ViewContent', oferta);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="pay.cakto.com.br"]')) fbq('trackCustom', 'CliqueComprar', oferta); }, true); }
+</script>
 <style>
 :root{--mostarda:#e9a820;--azul:#17305a;--branco:#fff;--cal:#f3efe9;--tijolo:#b4381f}
 *{box-sizing:border-box;min-width:0}
@@ -217,7 +225,7 @@ footer{background:var(--azul);color:#fff;font-size:14px;padding-block:36px}
   <details><summary>Ela entrega o trabalho pronto?</summary><p>Não. Ela faz o primeiro ajuste e, quando você pede, máscara e correção de cor. Escolher, revisar e finalizar continua com você.</p></details>
   <details><summary>Quanto tempo vou economizar?</summary><p>Depende do seu volume e do seu jeito de editar. Meça o tempo antes e depois, no seu próprio trabalho.</p></details>
   <details><summary>Preciso entender de programação?</summary><p>Não. Você conversa com a IA em português, e a aula mostra a instalação passo a passo.</p></details>
-</div></div></section>
+</div><p style="margin-top:32px">Ficou com alguma dúvida? Fale comigo antes de comprar.</p><a class="bt" id="zap-duvida" target="_blank" rel="noopener" hidden>Tirar dúvidas no WhatsApp</a></div></section>
 
 <footer><div class="w">Renato Gontijo · Fotografia e filme de casamento <span id="zap"></span></div></footer>
 
@@ -234,6 +242,7 @@ document.querySelectorAll("[data-l]").forEach(a => {
   } else if (zap && espera[nome]) { a.href = zap + "?text=" + encodeURIComponent("Olá, Renato! Quero ser avisado quando abrir a " + espera[nome] + "."); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Quero ser avisado"; }
   else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Inscrições em breve"; }
 });
+if (zap) { const d = document.getElementById("zap-duvida"); d.href = zap + "?text=" + encodeURIComponent("Olá, Renato! Tenho uma dúvida sobre a aula do Lightroom com IA."); d.hidden = false; }
 if (zap) { const a = document.createElement("a"); a.href = zap; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Tirar uma dúvida no WhatsApp"; document.getElementById("zap").append("· ", a); }
 if (seguro(CONFIG.video) && document.getElementById("vsl")) { const s = document.getElementById("vsl"); s.hidden = false; s.querySelector("iframe").src = CONFIG.video; }
 document.querySelectorAll(".cmp input").forEach(i => i.addEventListener("input", () => i.parentNode.style.setProperty("--x", i.value + "%")));
