@@ -46,6 +46,17 @@ details p{color:var(--apoio)}
 footer{border-top:1px solid var(--linha);color:var(--apoio);font-size:14px;padding-block:32px;text-align:center}
 @media(max-width:760px){.grade,.duas{grid-template-columns:minmax(0,1fr)}.bt{width:100%}}
 </style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4655207581422713');fbq('track','PageView');
+{ const oferta = {content_name:'Mentoria Agenda Fechada', value:1500, currency:'BRL'};
+  fbq('track','ViewContent', oferta);
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href*="wa.me"]')) { fbq('track','Contact', oferta); fbq('trackCustom','CliqueWhatsApp', oferta); } }, true);
+  const feito = {};
+  const marca = n => { if (!feito[n]) { feito[n] = 1; fbq('trackCustom', n, oferta); } };
+  document.addEventListener('play', () => marca('VideoIniciou'), true);
+  document.addEventListener('timeupdate', e => { const v = e.target; if (!v.duration) return; const p = v.currentTime / v.duration; if (p >= .5) marca('VideoMetade'); if (p >= .95) marca('VideoCompleto'); }, true); }
+</script>
 </head>
 <body>
 
